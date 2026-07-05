@@ -1,0 +1,16 @@
+{
+  "name": "luna-desktop-assistant",
+  "version": "0.1.0",
+  "description": "Luna - Local AI Desktop Assistant (hackathon MVP starter)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.1.0",
+    "electron": "^31.0.0"
+  }
+}

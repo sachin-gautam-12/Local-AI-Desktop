@@ -1,0 +1,108 @@
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --border: #262a33;
+  --text: #e8eaed;
+  --muted: #8a8f9a;
+  --accent: #8b7cf6;
+  --accent-soft: rgba(139, 124, 246, 0.15);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app { display: flex; height: 100vh; }
+
+.rail {
+  width: 64px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 8px;
+}
+
+.logo { font-size: 22px; margin-bottom: 16px; }
+
+.rail-btn {
+  width: 40px; height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rail-btn:hover { background: var(--accent-soft); color: var(--text); }
+.rail-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+.content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.view { display: none; flex-direction: column; height: 100%; padding: 24px 32px; overflow-y: auto; }
+.view.active { display: flex; }
+
+.view-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.view-header h1 { font-size: 20px; margin: 0; font-weight: 600; }
+
+.badge {
+  font-size: 12px; color: var(--muted);
+  background: var(--panel); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px;
+}
+
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px; }
+
+.empty-state { margin: auto; text-align: center; color: var(--muted); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.chip {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
+  transition: border-color 0.15s ease;
+}
+.chip:hover { border-color: var(--accent); }
+
+.msg { max-width: 70%; padding: 10px 14px; border-radius: var(--radius); line-height: 1.45; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--accent); color: white; }
+.msg.assistant { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); }
+
+.composer { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.composer input {
+  flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  padding: 12px 14px; border-radius: var(--radius); font-size: 14px;
+}
+.composer input:focus { outline: none; border-color: var(--accent); }
+.composer button, #search-btn, #mem-add-btn, #grant-files-btn {
+  background: var(--accent); color: white; border: none; padding: 12px 18px;
+  border-radius: var(--radius); cursor: pointer; font-size: 14px; font-weight: 500;
+}
+.composer button:hover, #search-btn:hover, #mem-add-btn:hover, #grant-files-btn:hover { opacity: 0.9; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 16px;
+}
+.hint { color: var(--muted); font-size: 13px; margin-top: 0; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 8px; }
+
+.results-list, .log-list, .memory-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.results-list li, .log-list li, .memory-list li {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.results-list button, .memory-list button {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 12px;
+}
+.results-list button:hover, .memory-list button:hover { color: var(--text); border-color: var(--accent); }

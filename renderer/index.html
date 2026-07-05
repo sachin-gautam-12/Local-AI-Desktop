@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Luna — Local AI Desktop Assistant</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <nav class="rail">
+      <div class="logo">🌙</div>
+      <button class="rail-btn active" data-view="chat" title="Chat">💬</button>
+      <button class="rail-btn" data-view="automation" title="Automation">⚙️</button>
+      <button class="rail-btn" data-view="memory" title="Memory">🧠</button>
+      <button class="rail-btn" data-view="privacy" title="Privacy">🔒</button>
+    </nav>
+
+    <main class="content">
+      <!-- CHAT VIEW -->
+      <section id="view-chat" class="view active">
+        <header class="view-header">
+          <h1>Chat with Luna</h1>
+          <span class="badge">Running locally · Ollama</span>
+        </header>
+        <div id="messages" class="messages">
+          <div class="empty-state">
+            <p>👋 Ask Luna anything. Try:</p>
+            <div class="chips">
+              <button class="chip" data-prompt="Find files on my computer containing 'resume'">Find my resume</button>
+              <button class="chip" data-prompt="I prefer short, direct answers. Please remember that.">Remember my preference</button>
+              <button class="chip" data-prompt="What can you do?">What can you do?</button>
+            </div>
+          </div>
+        </div>
+        <form id="composer" class="composer">
+          <input id="chat-input" type="text" placeholder="Message Luna..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- AUTOMATION VIEW -->
+      <section id="view-automation" class="view">
+        <header class="view-header">
+          <h1>Automation</h1>
+          <span class="badge">Permission-based · Read-only demo action</span>
+        </header>
+        <div class="panel">
+          <p class="hint">Luna can search your Home folder for files matching a keyword. This always asks permission first.</p>
+          <div class="row">
+            <input id="search-query" type="text" placeholder="e.g. resume, invoice, report" />
+            <button id="search-btn">Search with permission</button>
+          </div>
+          <ul id="search-results" class="results-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Activity Log</h3>
+          <ul id="automation-logs" class="log-list"></ul>
+        </div>
+      </section>
+
+      <!-- MEMORY VIEW -->
+      <section id="view-memory" class="view">
+        <header class="view-header">
+          <h1>Memory</h1>
+          <span class="badge">Stored locally in SQLite</span>
+        </header>
+        <div class="panel">
+          <div class="row">
+            <input id="mem-key" type="text" placeholder="Key (e.g. tone)" />
+            <input id="mem-value" type="text" placeholder="Value (e.g. prefers concise answers)" />
+            <button id="mem-add-btn">Add memory</button>
+          </div>
+        </div>
+        <ul id="memory-list" class="memory-list"></ul>
+      </section>
+
+      <!-- PRIVACY VIEW -->
+      <section id="view-privacy" class="view">
+        <header class="view-header">
+          <h1>Privacy Dashboard</h1>
+          <span class="badge">Everything Luna knows, in one place</span>
+        </header>
+        <div class="panel">
+          <h3>Permissions</h3>
+          <div class="row">
+            <span>Files (read-only search)</span>
+            <button id="grant-files-btn">Grant / Re-grant</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Security Overview</h3>
+          <p id="security-summary">No cloud requests made. All processing is local.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
